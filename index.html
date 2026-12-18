@@ -1,0 +1,182 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uma surpresa para ti ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ffe0eb, #ffc2d8, #fff0f5);
+    font-family: Georgia, serif;
+    color: #a52c59;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 430px;
+    padding: 30px 22px;
+    background: rgba(255,255,255,0.75);
+    border-radius: 28px;
+    box-shadow: 0 10px 35px #d8799b55;
+    margin: 25px 0;
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.flowers {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin: 25px 0;
+}
+
+/* Dálias decorativas */
+.dahlia {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle, #ffd36b 0 10%, transparent 11%),
+      repeating-conic-gradient(
+        #e84d83 0deg 9deg,
+        #ff91b5 9deg 18deg
+      );
+    box-shadow: 0 3px 12px #d65b8755;
+    animation: sway 3s ease-in-out infinite;
+}
+
+.dahlia:nth-child(2) {
+    background:
+      radial-gradient(circle, #ffdb79 0 10%, transparent 11%),
+      repeating-conic-gradient(
+        #bd5b9b 0deg 9deg,
+        #e9a1ca 9deg 18deg
+      );
+    animation-delay: .4s;
+}
+
+.dahlia:nth-child(3) {
+    background:
+      radial-gradient(circle, #ffe08a 0 10%, transparent 11%),
+      repeating-conic-gradient(
+        #ed7290 0deg 9deg,
+        #ffc0cf 9deg 18deg
+      );
+    animation-delay: .8s;
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-7deg); }
+    50% { transform: rotate(7deg); }
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 25px;
+    background: #d94378;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:active {
+    transform: scale(.96);
+}
+
+#declaracao {
+    display: none;
+    margin-top: 25px;
+    padding: 18px;
+    background: #fff0f5;
+    border-radius: 18px;
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.heart {
+    font-size: 35px;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Para a minha Sara ❤️</h1>
+
+    <p>
+        Há pessoas que tornam os nossos dias
+        mais bonitos sem sequer tentarem.
+    </p>
+
+    <div class="flowers">
+        <div class="dahlia"></div>
+        <div class="dahlia"></div>
+        <div class="dahlia"></div>
+    </div>
+
+    <p>
+        E tu és uma dessas pessoas.
+        Preparei-te uma pequena surpresa.
+    </p>
+
+    <button onclick="mostrarMensagem()">
+        Abre a tua surpresa ❤️
+    </button>
+
+    <div id="declaracao">
+        <h2>Gosto muito de ti! ❤️</h2>
+
+        <p>
+            Quero continuar a criar momentos contigo,
+            fazer-te sorrir e mostrar-te todos os dias
+            o quanto és especial para mim.
+        </p>
+
+        <p>
+            Obrigado por fazeres parte da minha vida.
+        </p>
+
+        <div class="heart">❤️</div>
+        <p>Com carinho, Francisco.</p>
+    </div>
+
+</div>
+
+<script>
+function mostrarMensagem() {
+    document.getElementById("declaracao").style.display = "block";
+}
+</script>
+
+</body>
+</html>
