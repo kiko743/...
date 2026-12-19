@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Uma surpresa para ti ❤️</title>
+
+<title>Uma surpresa para a Sara ❤️</title>
 
 <style>
 * {
@@ -22,16 +23,16 @@ body {
     color: #a52c59;
     text-align: center;
     overflow-x: hidden;
+    padding: 25px 0;
 }
 
 .container {
     width: 90%;
-    max-width: 430px;
+    max-width: 450px;
     padding: 30px 22px;
-    background: rgba(255,255,255,0.75);
+    background: rgba(255,255,255,0.82);
     border-radius: 28px;
     box-shadow: 0 10px 35px #d8799b55;
-    margin: 25px 0;
 }
 
 h1 {
@@ -39,67 +40,82 @@ h1 {
     margin-bottom: 12px;
 }
 
+h2 {
+    color: #d94378;
+    font-size: 25px;
+}
+
 p {
     font-size: 17px;
-    line-height: 1.6;
+    line-height: 1.7;
 }
 
 .flowers {
     display: flex;
     justify-content: center;
     gap: 18px;
-    margin: 25px 0;
+    margin: 30px 0;
 }
 
-/* Dálias decorativas */
 .dahlia {
     width: 75px;
     height: 75px;
+    flex-shrink: 0;
     border-radius: 50%;
     background:
-      radial-gradient(circle, #ffd36b 0 10%, transparent 11%),
-      repeating-conic-gradient(
-        #e84d83 0deg 9deg,
-        #ff91b5 9deg 18deg
-      );
+        radial-gradient(circle, #ffd36b 0 10%, transparent 11%),
+        repeating-conic-gradient(
+            #e84d83 0deg 9deg,
+            #ff91b5 9deg 18deg
+        );
     box-shadow: 0 3px 12px #d65b8755;
     animation: sway 3s ease-in-out infinite;
 }
 
 .dahlia:nth-child(2) {
     background:
-      radial-gradient(circle, #ffdb79 0 10%, transparent 11%),
-      repeating-conic-gradient(
-        #bd5b9b 0deg 9deg,
-        #e9a1ca 9deg 18deg
-      );
+        radial-gradient(circle, #ffdb79 0 10%, transparent 11%),
+        repeating-conic-gradient(
+            #bd5b9b 0deg 9deg,
+            #e9a1ca 9deg 18deg
+        );
     animation-delay: .4s;
 }
 
 .dahlia:nth-child(3) {
     background:
-      radial-gradient(circle, #ffe08a 0 10%, transparent 11%),
-      repeating-conic-gradient(
-        #ed7290 0deg 9deg,
-        #ffc0cf 9deg 18deg
-      );
+        radial-gradient(circle, #ffe08a 0 10%, transparent 11%),
+        repeating-conic-gradient(
+            #ed7290 0deg 9deg,
+            #ffc0cf 9deg 18deg
+        );
     animation-delay: .8s;
 }
 
 @keyframes sway {
-    0%, 100% { transform: rotate(-7deg); }
-    50% { transform: rotate(7deg); }
+    0%, 100% {
+        transform: rotate(-7deg);
+    }
+    50% {
+        transform: rotate(7deg);
+    }
 }
 
 button {
     border: none;
     border-radius: 30px;
-    padding: 14px 25px;
+    padding: 15px 25px;
     background: #d94378;
     color: white;
     font-size: 16px;
     cursor: pointer;
-    margin-top: 15px;
+    margin-top: 20px;
+    transition: transform .2s, background .2s;
+}
+
+button:hover {
+    background: #bd3266;
+    transform: scale(1.04);
 }
 
 button:active {
@@ -108,21 +124,43 @@ button:active {
 
 #declaracao {
     display: none;
-    margin-top: 25px;
-    padding: 18px;
+    margin-top: 30px;
+    padding: 20px;
     background: #fff0f5;
-    border-radius: 18px;
+    border-radius: 20px;
     animation: aparecer 1s ease;
 }
 
 @keyframes aparecer {
-    from { opacity: 0; transform: translateY(15px); }
-    to { opacity: 1; transform: translateY(0); }
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .heart {
-    font-size: 35px;
-    margin-top: 15px;
+    font-size: 38px;
+    margin-top: 20px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.footer {
+    font-size: 14px;
+    margin-top: 25px;
+    opacity: .8;
 }
 </style>
 </head>
@@ -154,77 +192,88 @@ button:active {
     </button>
 
     <div id="declaracao">
-     
-<div id="declaracao">
-  
-<div id="declaracao">
-    <h2>Para a minha Sarinha ❤️</h2>
 
-    <p>
-        Sara, quero que saibas que és uma das pessoas mais
-        especiais que tenho na minha vida. Às vezes é difícil
-        encontrar as palavras certas para explicar aquilo que
-        sinto, mas vou tentar.
-    </p>
+        <h2>Para a minha Sarinha ❤️</h2>
 
-    <p>
-        Gosto mesmo de ti, e não é só por seres bonita.
-        Gosto do teu sorriso, da tua gargalhada, dos teus olhos,
-        da tua voz, da maneira como falas comigo e até das
-        pequenas coisas que provavelmente nem percebes que fazes.
-        São esses pequenos detalhes que te tornam tão especial
-        para mim.
-    </p>
+        <p>
+            Sara, quero que saibas que és uma das pessoas mais
+            especiais que tenho na minha vida. Às vezes é difícil
+            encontrar as palavras certas para explicar aquilo que
+            sinto, mas vou tentar.
+        </p>
 
-    <p>
-        Gosto de falar contigo, de estar ao teu lado, de passar
-        tempo contigo e até daqueles momentos simples em que
-        não precisamos de fazer nada de especial para estarmos
-        bem. A verdade é que a tua presença consegue tornar
-        qualquer dia muito melhor.
-    </p>
+        <p>
+            Gosto mesmo de ti, e não é só por seres bonita.
+            Gosto do teu sorriso, da tua gargalhada, dos teus olhos,
+            da tua voz, da maneira como falas comigo e até das
+            pequenas coisas que provavelmente nem percebes que fazes.
+            São esses pequenos detalhes que te tornam tão especial
+            para mim.
+        </p>
 
-    <p>
-        Quero que saibas que não és apenas alguém de quem gosto.
-        És alguém com quem quero continuar a viver momentos,
-        criar memórias, rir, conversar e descobrir tudo aquilo
-        que ainda temos pela frente.
-    </p>
+        <p>
+            Gosto de falar contigo, de estar ao teu lado, de passar
+            tempo contigo e até daqueles momentos simples em que
+            não precisamos de fazer nada de especial para estarmos
+            bem. A verdade é que a tua presença consegue tornar
+            qualquer dia muito melhor.
+        </p>
 
-    <p>
-        Quero continuar a fazer-te sorrir, a cuidar daquilo
-        que temos e a mostrar-te, não apenas com palavras,
-        mas também com atitudes, o quanto és importante
-        para mim.
-    </p>
+        <p>
+            Quero que saibas que não és apenas alguém de quem gosto.
+            És alguém com quem quero continuar a viver momentos,
+            criar memórias, rir, conversar e descobrir tudo aquilo
+            que ainda temos pela frente.
+        </p>
 
-    <p>
-        Não prometo que tudo será sempre perfeito, mas prometo
-        que quero dar o meu melhor e que valorizo muito ter-te
-        na minha vida.
-    </p>
+        <p>
+            Quero continuar a fazer-te sorrir, a cuidar daquilo
+            que temos e a mostrar-te, não apenas com palavras,
+            mas também com atitudes, o quanto és importante
+            para mim.
+        </p>
 
-    <p>
-        Se há uma coisa que quero que nunca te esqueças,
-        é que és especial exatamente por seres tu.
-        E eu gosto de ti por tudo aquilo que és.
-    </p>
+        <p>
+            Não prometo que tudo será sempre perfeito, mas prometo
+            que quero dar o meu melhor e que valorizo muito ter-te
+            na minha vida.
+        </p>
 
-    <p>
-        Obrigado por cada sorriso, cada conversa, cada momento
-        e por me fazeres sentir tão feliz.
-    </p>
+        <p>
+            Se há uma coisa que quero que nunca te esqueças,
+            é que és especial exatamente por seres tu.
+            E eu gosto de ti por tudo aquilo que és.
+        </p>
 
-    <h2>Gosto mesmo muito de ti, Sara. ❤️</h2>
+        <p>
+            Obrigado por cada sorriso, cada conversa, cada momento
+            e por me fazeres sentir tão feliz.
+        </p>
 
-    <div class="heart">❤️</div>
-    <p>Com muito carinho, Francisco.</p>
+        <h2>Gosto mesmo muito de ti, Sara. ❤️</h2>
+
+        <div class="heart">❤️</div>
+
+        <p>Com muito carinho, Francisco.</p>
+
+    </div>
+
+    <div class="footer">
+        Feito especialmente para ti ❤️
+    </div>
+
 </div>
-
 
 <script>
 function mostrarMensagem() {
-    document.getElementById("declaracao").style.display = "block";
+    const declaracao = document.getElementById("declaracao");
+
+    declaracao.style.display = "block";
+
+    declaracao.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
 }
 </script>
 
