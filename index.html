@@ -2,130 +2,229 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Surprise ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<title>Uma carta para ti ❤️</title>
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #ffe0ec, #f8b8cf, #fce4ec);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            color: #71394f;
-        }
-
-        .cartao {
-            background: rgba(255, 255, 255, 0.88);
-            width: 100%;
-            max-width: 500px;
-            padding: 35px 25px;
-            border-radius: 25px;
-            text-align: center;
-            box-shadow: 0 8px 30px rgba(120, 50, 80, 0.15);
-        }
-
-        h1 {
-            color: #c0527b;
-            font-size: 27px;
-        }
-
-    .flores {
-    font-size: 35px;
-    margin: 20px 0;
+<style>
+* {
+    box-sizing: border-box;
 }
 
-        p {
-            line-height: 1.7;
-            font-size: 16px;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffe5ee, #f8c5d6);
+    font-family: Arial, sans-serif;
+    color: #71394f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        button {
-            background: #d66b91;
-            color: white;
-            border: none;
-            padding: 15px 25px;
-            border-radius: 30px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-top: 15px;
-        }
+.cartao {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.93);
+    padding: 30px 22px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(120,50,80,0.15);
+}
 
-        button:hover {
-            background: #bd5279;
-        }
+h1 {
+    color: #c0527b;
+    font-size: 25px;
+}
 
-        #declaracao {
-            display: none;
-            margin-top: 25px;
-            padding: 20px;
-            background: #fff0f5;
-            border-radius: 18px;
-            text-align: left;
-            animation: aparecer 1s ease;
-        }
+p {
+    line-height: 1.8;
+    font-size: 15px;
+}
 
-        #declaracao p {
-            font-size: 15px;
-        }
+.flor {
+    font-size: 28px;
+    margin: 18px;
+}
 
-        @keyframes aparecer {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+/* ENVELOPE */
 
-        .assinatura {
-            text-align: right;
-            margin-top: 20px;
-            color: #c0527b;
-        }
-    </style>
+.envelope {
+    width: 190px;
+    height: 120px;
+    margin: 40px auto 25px;
+    position: relative;
+    background: #e9a6bd;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 95px solid transparent;
+    border-right: 95px solid transparent;
+    border-top: 70px solid #d783a2;
+    z-index: 3;
+    transform-origin: top;
+    transition: transform 0.8s;
+}
+
+.envelope.aberto::before {
+    transform: rotateX(180deg);
+}
+
+.coracao {
+    position: absolute;
+    top: 43px;
+    left: 0;
+    right: 0;
+    font-size: 28px;
+    z-index: 4;
+}
+
+button {
+    background: #d66b91;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 12px;
+}
+
+button:hover {
+    background: #bd5279;
+}
+
+/* CARTA */
+
+#carta {
+    display: none;
+    background: #fff1f5;
+    padding: 22px;
+    border-radius: 15px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+#textoCarta p {
+    opacity: 0;
+    animation: aparecer 1.2s ease forwards;
+    margin-bottom: 20px;
+}
+
+.assinatura {
+    text-align: right;
+    color: #c0527b;
+    font-weight: bold;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="cartao">
+<div class="cartao">
 
-        <h1>Uma pequena surpresa para ti ❤️</h1>
+    <h1>Uma carta para ti, Sara ❤️</h1>
 
-        <p>Preparei isto especialmente para ti...</p>
+    <p>
+        Há algumas coisas que gostava de te dizer...
+    </p>
 
-     <div class="flores">
-    🌷
- </div>
+    <div class="flor">🌷</div>
 
-        <button onclick="mostrarMensagem()">
-            Abre a tua surpresa ❤️
-        </button>
+    <div class="envelope" id="envelope" onclick="abrirCarta()">
+        <div class="coracao">❤️</div>
+    </div>
 
-        <div id="declaracao">
+    <button id="botao" onclick="abrirCarta()">
+        Abrir a minha carta 💌
+    </button>
+
+    <div id="carta">
+
+        <div id="textoCarta">
 
             <p>
-                Sara, quero que saibas que podes sempre falar comigo,
-                mesmo quando dizes que está tudo bem. Eu sei que nem
-                sempre está e não quero que sintas que tens de guardar
-                tudo para ti.
+                Sara, nem sei muito bem por onde começar, mas queria
+                deixar-te algumas palavras que às vezes não consigo
+                dizer da melhor maneira. Antes de mais, quero que saibas
+                que gosto mesmo muito de ti e que és alguém que se tornou
+                muito especial para mim.
             </p>
 
             <p>
-                Não precisas de fingir que está tudo bem à minha frente,
-                porque estou aqui para te ouvir, seja qual for o problema.
-                Não tenho de ter sempre a solução, mas quero que saibas
-                que não estás sozinha e que podes contar comigo. ❤️
+                Gosto de tantas pequenas coisas em ti. Do teu sorriso,
+                da tua maneira de rir, dos teus olhos, da tua voz e até
+                daqueles pequenos hábitos que talvez nem repares que tens.
+                São coisas simples, mas são exatamente esses detalhes
+                que fazem com que goste tanto de estar contigo.
+            </p>
+
+            <p>
+                Gosto das nossas conversas, dos momentos em que estamos
+                juntos e até daqueles momentos em que não precisamos de
+                dizer grande coisa. Às vezes, são as coisas mais simples
+                que acabam por ser as mais especiais.
+            </p>
+
+            <p>
+                Também quero que saibas que não tens de estar sempre bem
+                comigo. Sei que há dias mais difíceis e que nem sempre
+                apetece falar sobre aquilo que se passa. Mas quero que
+                saibas que podes contar comigo, mesmo quando dizes que
+                está tudo bem e eu sinto que talvez não esteja.
+            </p>
+
+            <p>
+                Não precisas de guardar tudo para ti, nem de fingir que
+                nada se passa. Posso não conseguir resolver tudo, mas
+                posso ouvir-te, apoiar-te e estar ao teu lado sempre
+                que precisares. Nunca sintas que estás a incomodar-me
+                por falares comigo.
+            </p>
+
+            <p>
+                Não sei o que o futuro nos reserva, mas sei que gosto
+                daquilo que estamos a construir e quero continuar a
+                viver momentos contigo. Quero continuar a conhecer-te
+                melhor, fazer-te sorrir e criar memórias que um dia
+                possamos recordar com um sorriso.
+            </p>
+
+            <p>
+                Não quero que esta carta seja apenas mais uma mensagem
+                bonita. Quero que saibas que aquilo que te digo é
+                verdadeiro e que espero conseguir demonstrar-te isso
+                também através das minhas atitudes.
+            </p>
+
+            <p>
+                Obrigado por seres quem és e por fazeres parte dos
+                meus dias. Espero conseguir fazer-te sentir tão
+                especial como tu me fazes sentir.
+            </p>
+
+            <p>
+                Gosto mesmo muito de ti, Sara. ❤️
             </p>
 
             <p class="assinatura">
@@ -137,18 +236,47 @@
 
     </div>
 
-    <script>
-        function mostrarMensagem() {
-            const declaracao = document.getElementById("declaracao");
+</div>
 
-            declaracao.style.display = "block";
+<script>
 
-            declaracao.scrollIntoView({
+let aberta = false;
+
+function abrirCarta() {
+
+    if (aberta) return;
+
+    aberta = true;
+
+    const envelope = document.getElementById("envelope");
+    const carta = document.getElementById("carta");
+    const botao = document.getElementById("botao");
+
+    envelope.classList.add("aberto");
+
+    botao.style.display = "none";
+
+    setTimeout(function() {
+
+        carta.style.display = "block";
+
+        const paragrafos = document.querySelectorAll("#textoCarta p");
+
+        paragrafos.forEach(function(paragrafo, indice) {
+            paragrafo.style.animationDelay = (indice * 2.5) + "s";
+        });
+
+        setTimeout(function() {
+            carta.scrollIntoView({
                 behavior: "smooth",
-                block: "center"
+                block: "start"
             });
-        }
-    </script>
+        }, 300);
+
+    }, 900);
+}
+
+</script>
 
 </body>
 </html>
