@@ -2,288 +2,195 @@
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Para ti ❤️</title>
+<title>Pequenas razões ❤️</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        body {
-            margin: 0;
-            min-height: 100vh;
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #ffe5ee, #f8c5d6);
-            color: #71394f;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(135deg, #ffe5ee, #f8c5d6);
+    font-family: Arial, sans-serif;
+    color: #71394f;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
 
-        .cartao {
-            background: rgba(255,255,255,0.9);
-            width: 100%;
-            max-width: 500px;
-            padding: 30px 22px;
-            border-radius: 25px;
-            text-align: center;
-            box-shadow: 0 8px 30px rgba(120,50,80,0.15);
-        }
+.cartao {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.93);
+    padding: 35px 22px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(120,50,80,0.15);
+}
 
-        h1 {
-            color: #c0527b;
-            font-size: 26px;
-        }
+h1 {
+    color: #c0527b;
+    font-size: 26px;
+}
 
-        h2 {
-            color: #c0527b;
-            font-size: 21px;
-        }
+p {
+    line-height: 1.8;
+    font-size: 15px;
+}
 
-        p {
-            line-height: 1.7;
-            font-size: 15px;
-        }
+.flor {
+    font-size: 30px;
+    margin: 25px 0;
+}
 
-        .flor {
-            font-size: 30px;
-            margin: 15px;
-        }
+button {
+    background: #d66b91;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 25px;
+    font-size: 15px;
+    cursor: pointer;
+    margin-top: 20px;
+}
 
-        /* ENVELOPE */
+button:hover {
+    background: #bd5279;
+}
 
-        .envelope {
-            position: relative;
-            width: 180px;
-            height: 115px;
-            background: #e9a6bd;
-            margin: 35px auto 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
-        }
+#razao {
+    display: none;
+    background: #fff1f5;
+    border-radius: 18px;
+    padding: 25px 18px;
+    margin-top: 25px;
+    min-height: 110px;
+    justify-content: center;
+    align-items: center;
+    font-size: 17px;
+    font-weight: bold;
+    color: #b34e75;
+    line-height: 1.7;
+    animation: aparecer 0.6s ease;
+}
 
-        .envelope::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            border-left: 90px solid transparent;
-            border-right: 90px solid transparent;
-            border-top: 65px solid #d783a2;
-            z-index: 2;
-        }
+.contador {
+    font-size: 12px;
+    color: #a77a8b;
+    margin-top: 12px;
+}
 
-        .coracao {
-            position: absolute;
-            top: 42px;
-            left: 0;
-            right: 0;
-            font-size: 28px;
-            z-index: 3;
-        }
-
-        button {
-            background: #d66b91;
-            color: white;
-            border: none;
-            padding: 13px 22px;
-            border-radius: 25px;
-            font-size: 15px;
-            cursor: pointer;
-            margin: 12px 0;
-        }
-
-        button:hover {
-            background: #bd5279;
-        }
-
-        #carta {
-            display: none;
-            background: #fff1f5;
-            padding: 20px;
-            border-radius: 15px;
-            margin-top: 25px;
-            text-align: left;
-            animation: aparecer 0.8s ease;
-        }
-
-        .assinatura {
-            text-align: right;
-            color: #c0527b;
-            margin-top: 20px;
-        }
-
-        /* RAZÕES */
-
-        .separador {
-            border: none;
-            border-top: 1px solid #f0c5d4;
-            margin: 30px 0;
-        }
-
-        #razao {
-            display: none;
-            background: #fff1f5;
-            border-radius: 15px;
-            padding: 20px;
-            margin-top: 15px;
-            min-height: 100px;
-            justify-content: center;
-            align-items: center;
-            font-size: 17px;
-            font-weight: bold;
-            color: #b34e75;
-            animation: aparecer 0.5s ease;
-        }
-
-        .contador {
-            font-size: 12px;
-            color: #a77a8b;
-            margin-top: 10px;
-        }
-
-        @keyframes aparecer {
-            from {
-                opacity: 0;
-                transform: translateY(10px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-    </style>
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <div class="cartao">
+<div class="cartao">
 
-        <h1>Para ti, Sara ❤️</h1>
+    <h1>Pequenas razões ❤️</h1>
 
-        <p>Preparei mais uma pequena surpresa para ti.</p>
+    <p>
+        Às vezes há coisas que gostamos numa pessoa
+        e nem sempre conseguimos explicar porquê.
+    </p>
 
-        <div class="flor">🌷</div>
+    <p>
+        Por isso, preparei algumas razões para ti.
+        Carrega no botão e descobre uma de cada vez.
+    </p>
 
-        <h2>Uma carta para ti</h2>
+    <div class="flor">🌷</div>
 
-        <p>Há uma coisa que gostava que lesses...</p>
+    <div id="razao"></div>
 
-        <div class="envelope" onclick="abrirCarta()">
-            <div class="coracao">❤️</div>
-        </div>
+    <button onclick="mostrarRazao()">
+        Descobrir uma razão ❤️
+    </button>
 
-        <button onclick="abrirCarta()">
-            Abrir a carta 💌
-        </button>
+    <div class="contador" id="contador"></div>
 
-        <div id="carta">
+    <div class="flor">🌷</div>
 
-            <p>
-                Sara, quero que saibas que podes sempre falar comigo,
-                mesmo quando dizes que está tudo bem. Eu sei que nem
-                sempre está e não quero que sintas que tens de guardar
-                tudo para ti.
-            </p>
+    <p>
+        E mesmo depois de todas estas razões,
+        continuaria a encontrar mais.
+        ❤️
+    </p>
 
-            <p>
-                Não precisas de fingir que está tudo bem à minha frente,
-                porque estou aqui para te ouvir, seja qual for o problema.
-                Não tenho de ter sempre a solução, mas quero que saibas
-                que não estás sozinha e que podes contar comigo. ❤️
-            </p>
+</div>
 
-            <p class="assinatura">
-                Com carinho,<br>
-                Francisco ❤️
-            </p>
+<script>
 
-        </div>
+const razoes = [
+    "Gosto muito do teu sorriso.",
+    "Gosto da maneira como te ris.",
+    "Gosto de ouvir a tua voz.",
+    "Gosto dos teus olhos.",
+    "Gosto da maneira como falas comigo.",
+    "Gosto até dos teus pequenos hábitos.",
+    "Gosto de passar tempo contigo.",
+    "Gosto de conseguir fazer-te sorrir.",
+    "Gosto de falar contigo mesmo sem ter assunto.",
+    "Gosto de como consegues tornar um dia normal num dia especial.",
+    "Gosto da tua maneira de ser.",
+    "Gosto de todos aqueles pequenos momentos que partilhamos.",
+    "Gosto de saber que posso contar contigo.",
+    "Gosto de te ver feliz.",
+    "Gosto de cada vez que estamos juntos.",
+    "Gosto de conhecer cada vez mais um bocadinho de ti.",
+    "E, acima de tudo, gosto de ti exatamente como és. ❤️"
+];
 
-        <hr class="separador">
+let indice = 0;
 
-        <h2>Pequenas razões ❤️</h2>
+function mostrarRazao() {
 
-        <p>
-            Há algumas coisas em ti que gosto mesmo.
-            Carrega no botão e descobre.
-        </p>
+    const caixa = document.getElementById("razao");
+    const contador = document.getElementById("contador");
 
-        <div id="razao"></div>
+    caixa.style.display = "flex";
 
-        <button onclick="mostrarRazao()">
-            Descobrir uma razão ❤️
-        </button>
+    if (indice < razoes.length) {
 
-        <div class="contador" id="contador"></div>
+        caixa.style.animation = "none";
+        void caixa.offsetWidth;
+        caixa.style.animation = "aparecer 0.6s ease";
 
-        <div class="flor">🌷</div>
+        caixa.textContent = razoes[indice];
 
-        <p>Espero que tenhas gostado desta pequena surpresa.</p>
+        contador.textContent =
+            "Razão " + (indice + 1) + " de " + razoes.length;
 
-    </div>
+        indice++;
 
-    <script>
+    } else {
 
-        function abrirCarta() {
-            const carta = document.getElementById("carta");
+        caixa.textContent =
+            "Podia continuar a dizer-te razões, mas acho que já percebeste o quanto gosto de ti. ❤️";
 
-            carta.style.display = "block";
+        contador.textContent = "Esta lista nunca seria suficiente.";
 
-            carta.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-        }
+    }
 
-        const razoes = [
-            "Gosto muito do teu sorriso.",
-            "Gosto da maneira como te ris.",
-            "Gosto de ouvir a tua voz.",
-            "Gosto dos teus olhos.",
-            "Gosto da maneira como falas comigo.",
-            "Gosto até dos teus pequenos hábitos.",
-            "Gosto de passar tempo contigo.",
-            "Gosto de conseguir fazer-te sorrir.",
-            "Gosto de falar contigo mesmo sem ter assunto.",
-            "Gosto de todos aqueles pequenos momentos que partilhamos.",
-            "E, acima de tudo, gosto de ti exatamente como és. ❤️"
-        ];
+}
 
-        let indice = 0;
-
-        function mostrarRazao() {
-            const caixa = document.getElementById("razao");
-            const contador = document.getElementById("contador");
-
-            caixa.style.display = "flex";
-
-            if (indice < razoes.length) {
-                caixa.textContent = razoes[indice];
-
-                contador.textContent =
-                    "Razão " + (indice + 1) + " de " + razoes.length;
-
-                indice++;
-            } else {
-                caixa.textContent =
-                    "Ainda podia passar o dia inteiro a dizer-te razões. ❤️";
-
-                contador.textContent = "E ainda há muitas mais...";
-            }
-
-            caixa.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
-            });
-        }
-
-    </script>
+</script>
 
 </body>
 </html>
